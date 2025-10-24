@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Protocolos - Clínica la Familia</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      background-color: #f8fafc;
+      color: #1e293b;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    header {
+      background-color: #0d6efd;
+      color: white;
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .container {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* MENÚ IZQUIERDO */
+    .sidebar {
+      width: 250px;
+      background-color: #1e293b;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+
+    .sidebar h2 {
+      color: white;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar li {
+      margin-bottom: 0.5rem;
+    }
+
+    .sidebar a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    .sidebar a:hover, .sidebar a.active {
+      background-color: #2563eb;
+      box-shadow: 0 0 5px rgba(37,99,235,0.4);
+    }
+
+    /* CONTENIDO DERECHO */
+    .content {
+      flex: 1;
+      padding: 2rem;
+      overflow-y: auto;
+    }
+
+    .section {
+      display: none;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .section h2 {
+      border-bottom: 3px solid #2563eb;
+      padding-bottom: 0.5rem;
+      color: #0f172a;
+    }
+
+    .section h3 {
+      color: #1e3a8a;
+      margin-top: 1.5rem;
+    }
+
+    .section h4 {
+      color: #334155;
+      margin-top: 1rem;
+    }
+
+    ul, ol {
+      margin-left: 1.5rem;
+    }
+
+    ul li, ol li {
+      margin-bottom: 0.5rem;
+    }
+
+    a {
+      color: #2563eb;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    strong {
+      color: #0f172a;
+    }
+
+    /* TABLA COB */
+    .tabla-cob {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+      display: block;
+      overflow-x: auto;
+      margin-top: 1rem;
+    }
+
+    .tabla-cob th {
+      background: #2563eb;
+      color: white;
+      text-align: left;
+      padding: 10px;
+      font-weight: 600;
+    }
+
+    .tabla-cob td {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px;
+      vertical-align: top;
+    }
+
+    .tabla-cob tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .tabla-cob tr:hover {
+      background: #e0f2fe;
+      transition: background 0.2s ease-in-out;
+    }
+
+    /* BOTÓN REGRESAR */
+    .back-btn {
+      display: inline-block;
+      margin-bottom: 1rem;
+      padding: 8px 16px;
+      background-color: #0d6efd;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    .back-btn:hover {
+      background-color: #2563eb;
+    }
+
+    /* RESPONSIVO */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        display: flex;
+        overflow-x: auto;
+      }
+      .sidebar ul {
+        display: flex;
+      }
+      .sidebar li {
+        margin-right: 0.5rem;
+      }
+      .content {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>Protocolos - Clínica la Familia</header>
+
+  <div class="container">
+    <nav class="sidebar">
+      <h2>Secciones</h2>
+      <ul>
+        <li><a href="#" data-section="Protocolos" class="active">Crear Actions</a></li>
+        <li><a href="#" data-section="cob">COB</a></li>
+        <li><a href="#" data-section="pcp">PCP Change</a></li>
+        <li><a href="#" data-section="grace">Grace Period</a></li>
+        <li><a href="#" data-section="cancel">Cancelación Retroactiva</a></li>
+        <li><a href="#" data-section="otra2">Otra</a></li>
+        <li><a href="#" data-section="otra3">Otra +</a></li>
+      </ul>
+    </nav>
+
+    <div class="content">
+      <a href="index.html" class="back-btn">← Regresar a la página principal</a>
+
+      <!-- MENSAJE INICIAL -->
+      <div id="welcome-message" class="section" style="display:block;">
+        <h2>Bienvenido</h2>
+        <p>Seleccione el tipo de protocolo que quiera consultar.</p>
+      </div>
+
+     <!-- Crear Actions -->
+      <div id="Protocolos" class="section";">
+        <h2>Protocolo para la Gestión de Problemas en Cuentas con Seguro(s)</h2>
+
+        <p>🔍 <strong>1. Identificar el problema.</strong> Aplica si se detecta alguno de los siguientes casos:</p>
+        <ul>
+          <li>COB (Coordination of Benefits)</li>
+          <li>Cambio de PCP requerido</li>
+          <li>Grace Period</li>
+          <li>Fecha de nacimiento incorrecta</li>
+          <li>Sexo incorrecto</li>
+          <li>Información de seguro faltante, Forma requerida</li>
+          <li>Deducible/copay/coinsurance no cobrado</li>
+          <li>Posible fraude</li>
+          <li>Terminación retroactiva</li>
+        </ul>
+
+        <p>🗓️ <strong>2. ¿De qué año son las fechas de servicio afectadas?</strong></p>
+        <table class="tabla-cob">
+          <tr>
+            <th>Periodo</th>
+            <th>Acción</th>
+          </tr>
+          <tr>
+            <td>2022–2023</td>
+            <td>Documentar en Billing Alert, hacer seguimiento y mandar a revisión si es necesario. No crear Action si son solo balances.</td>
+          </tr>
+          <tr>
+            <td>2024 en adelante</td>
+            <td>Crear Action siguiendo el protocolo y mandar a revisión después del seguimiento correspondiente.</td>
+          </tr>
+        </table>
+
+        <p>📋 <strong>3. Crear el Action usando esta plantilla</strong><br>
+        Todos los campos con * son obligatorios:</p>
+        <ul>
+          <li>*ISSUE:</li>
+          <li>*ACTION REQ:</li>
+          <li>*INSURANCE(S) & ID(S) & COVERAGE PERIOD:</li>
+          <li>&nbsp;&nbsp;*INS 1:</li>
+          <li>&nbsp;&nbsp;*INS 2:</li>
+          <li>&nbsp;&nbsp;*INS 3:</li>
+          <li>*DOS AFFECTED:</li>
+          <li>*CLAIM #:</li>
+          <li>*FU (WITH PT AND INSURANCE(S)-CALLS):</li>
+          <li>*UPDATES (TIMESTAMP) & REF #:</li>
+        </ul>
+
+        <p>4. <strong>¿A qué clínica asignar el Action?</strong><br>
+        Una vez completado el seguimiento. Si el paciente ha sido visto en varias clínicas, el Action se asigna a la Manager de la clínica donde tuvo más visitas.</p>
+        <ul>
+          <li>North: <strong>Odalis Valenzuela</strong></li>
+          <li>West: <strong>Dohlie Gastelum</strong></li>
+          <li>Central: <strong>Ruth Camacho</strong></li>
+          <li>Mesa:  <strong>Yaretzi Reyes</strong></li>
+          <li>Casa Grande: <strong>Victoria Monarrez</strong></li>
+          <li>Tempe: <strong>Tania Vanegas</strong> <span style="color:red;">(A partir del viernes 17 de octubre, la manager de Tempe está de licencia de maternidad. Durante su ausencia, todos los Actions de Tempe deben ser asignados a: Dulce Garcia.</span></li>
+          <li>El Mirage: <strong>Rosalinda Falcon</strong></li>
+          <li>Laveen: <strong>Gustavo Flores</strong></li>
+          <li>COB Actions (All locations) deberán ser asignados a: <strong>Alondra Coronado</strong></li>
+        </ul>
+
+        <p>5. <strong>Clasificación de Actions por Subject:</strong></p>
+        <p>FU MANAGER REQUIRED: La cuenta se manda a revisión. Aún se requiere contacto con el paciente para resolver el problema.<br>
+        PENDING ADMIN REVIEW: La cuenta se manda a revisión y solo se espera confirmación del balance. La manager debe informar al paciente y gestionar el pago.</p>
+
+        <p>6. <strong>¿Qué hacer en caso de recibir un action de regreso?</strong></p>
+        <ul>
+          <li>Si el action fue devuelto pidiendo actualización de balance:
+            <ul>
+              <li>Si ya existe un Billing Alert confirmando el balance final: Copiar el timestamp y el balance en el Action y regresarlo a la manager</li>
+              <li>Si no existe un Billing Alert: Pedir actualización del balance mediante email (a Daniela o Gustavo según corresponda), dejar nota en el action y regresarlo a la manager.</li>
+            </ul>
+          </li>
+          <li>Si el action es regresado porque se contactó al paciente y/o se hicieron actualizaciones con el seguro referente al problema en su cuenta:
+            <ul>
+              <li>Leer detalladamente las actualizaciones realizadas.</li>
+              <li>Confirmar los cambios con el seguro.</li>
+              <li>Reprocesar los claims si es posible.</li>
+              <li>Enviar nuevamente la cuenta a revisión para actualizar el balance.</li>
+              <li>Eliminar los Billing Alerts que ya no correspondan si el problema fue resuelto.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Otras secciones como COB, PCP, Grace, etc. -->
+<!-- COB -->
+      <div id="cob" class="section";">
+        <h2>COB (Coordination of Benefits)</h2>
+        <p><strong>ACTION TYPE:</strong> COB<br>
+        <strong>Subject:</strong> FU MANAGER REQUIRED</p>
+
+        <h3>Identificación del Problema COB</h3>
+        <ul>
+          <li>Claim(s) negado(s) requiriendo que el paciente actualice COB: puede involucrar la existencia de otra póliza no conocida.</li>
+          <li>El seguro al que estamos cobrando es el secundario y tienen disponible la información del primario <strong style="color:red;">(siempre verificar que pertenezca al paciente)</strong>.</li>
+          <li>Dos seguros procesando como primarios simultáneamente, o uno de ellos solicitando actualización de COB.</li>
+        </ul>
+
+        <h3>Pasos a seguir</h3>
+        <h4>Revisión y seguimiento inicial</h4>
+        <ol>
+          <li>Verificar el problema exacto que se está presentando en la cuenta.</li>
+          <li>Identificar todas las fechas de servicio afectadas.</li>
+          <li>Confirmar el estatus actual de COB con todos los seguros involucrados.</li>
+          <li>Si el COB ya fue actualizado, reprocesar los claims afectados de inmediato.</li>
+          <li>Si el COB sigue pendiente:
+            <ul>
+              <li>Crear el action con toda la información requerida.</li>
+              <li>Realizar la primer llamada al paciente para informar la situación.</li>
+              <li><strong>La cuenta deberá mandarse a revisión al mismo tiempo que se inicia el contacto con el paciente. En el correo a Daniela (o Gustavo) se deberá especificar que la cuenta presenta problemas de COB y que se requiere mandar statement urgente indicando el problema de COB.</strong></li>
+              <li><strong>Después de realizar la primer llamada y mandar la cuenta a revisión, el action se asignará a Cristal Landeros y se reportará en el grupo de Tiger “COBs reporting Cases”.</strong></li>
+            </ul>
+          </li>
+        </ol>
+
+        <h4>Validación de Información de Seguros y Seguimiento</h4>
+        <ul>
+          <li>Confirmar que cualquier nueva póliza encontrada pertenezca realmente al paciente.</li>
+          <li>Verificar fechas de vigencia y tipo de cobertura.</li>
+          <li>Agregar la póliza a la cuenta y a los claims involucrados.</li>
+          <li>Si está inactiva, pedir al paciente actualizar el COB con el seguro vigente.</li>
+          <li>Si no se logra contacto, proceder con reconsideraciones con pruebas de póliza inactiva.</li>
+          <li>Si hay conflicto entre dos seguros primarios, contactar al paciente, mandar la cuenta a revisión, y asignar a Cristal Landeros.</li>
+        </ul>
+
+        <h4>Contacto con el paciente</h4>
+        <ul>
+          <li>Explicar la situación y solicitar que proporcione información de otra póliza activa o contacte a su seguro.</li>
+          <li>Si el paciente no contesta: realizar hasta 6 llamadas y 6 mensajes de texto en diferentes días y horarios.</li>
+          <li>Si el paciente tiene dificultad para resolver el COB:
+            <ul>
+              <li>Ofrecer asistencia del equipo de billing para una llamada conjunta (3-way call).</li>
+              <li>Asignar el action a <strong>Cristal Landeros</strong> y reportar en el grupo correspondiente.</li>
+              <li>Ofrecer asistencia presencial con <strong>Alondra Coronado</strong> o, si es necesario, visita domiciliaria.</li>
+            </ul>
+          </li>
+          <li>Documentar todos los intentos, conversaciones y acuerdos en el action.</li>
+        </ul>
+
+        <h4>Resolución del COB</h4>
+        <ul>
+          <li>Si el paciente proporcionó nueva póliza: confirmar COB y reprocesar claims.</li>
+          <li>Si confirma que no tiene otro seguro: pedir que llame para actualizar COB, verificar actualización y reprocesar claims.</li>
+          <li>Si ambos seguros procesan como primarios: confirmar reglas de COB, solicitar corrección y reprocesar.</li>
+        </ul>
+
+        <h4>Casos con AHCCCS</h4>
+        <p>Referencia para reconsideraciones: 
+          <a href="https://www.azahcccs.gov/shared/Downloads/ACOM/PolicyFiles/400/434.pdf" target="_blank">ACOM Policy 434</a>
+        </p>
+        <ul>
+          <li>Si AHCCCS es único seguro activo y pide primary EOB de plan inactivo:
+            <ul>
+              <li>Dejar billing alert y crear action.</li>
+              <li>Intentar contacto con paciente (6 llamadas y 6 mensajes).</li>
+              <li>Si no hay respuesta, Cristal llama al plan AHCCCS para intentar actualización.</li>
+              <li>Si AHCCCS insiste en que el paciente debe llamar y no hay contacto, proceder con reconsideraciones usando pruebas del plan inactivo.</li>
+              <li>Si tras reconsideraciones los claims siguen negados, mandar cuenta a revisión y asignar action a <strong>Alondra Coronado</strong>.</li>
+            </ul>
+          </li>
+          <li>Si AHCCCS es secundario y el primario niega por COB:
+            <ul>
+              <li>Intentar contacto con paciente para actualizar COB.</li>
+              <li>Si no hay éxito, reconsiderar al seguro primario y luego usar carta de negación para reconsiderar AHCCCS.</li>
+              <li>Si persisten negaciones, mandar cuenta a revisión y asignar a <strong>Alondra Coronado</strong>.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h4>Asignación del Action</h4>
+        <ul>
+          <li>Si el problema persiste o no se logra contacto:
+            <ul>
+              <li>Mandar cuenta a revisión con fechas afectadas y motivo.</li>
+              <li>Indicar riesgo de recuperación de pagos si hay dos primarios.</li>
+              <li>Asignar action a <strong>Alondra Coronado</strong> con toda la información relevante.</li>
+              <li>Cambiar los claims al status <strong>“COB ISSUE”</strong>.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div id="pcp" class="section">
+        <h2>PCP Change</h2>
+        <p>Contenido PCP Change aquí...</p>
+      </div>
+      <div id="grace" class="section">
+        <h2>Grace Period</h2>
+        <p>Contenido Grace Period aquí...</p>
+      </div>
+      <div id="cancel" class="section">
+        <h2>Cancelación Retroactiva</h2>
+        <p>Contenido Cancelación Retroactiva aquí...</p>
+      </div>
+      <div id="otra2" class="section">
+        <h2>Otra</h2>
+        <p>Contenido Otra aquí...</p>
+      </div>
+      <div id="otra3" class="section">
+        <h2>Otra +</h2>
+        <p>Contenido Otra + aquí...</p>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const menuLinks = document.querySelectorAll('.sidebar a');
+    const sections = document.querySelectorAll('.section');
+
+    menuLinks.forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        menuLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+
+        const sectionId = link.dataset.section;
+
+        // Ocultar mensaje inicial
+        document.getElementById('welcome-message').style.display = 'none';
+
+        // Mostrar sección seleccionada
+        sections.forEach(sec => {
+          sec.style.display = (sec.id === sectionId) ? 'block' : 'none';
+        });
+
+        // Si se selecciona "Crear Actions" (protocolos), mostrar contenido de protocolos
+        if(sectionId === 'protocolos') {
+          document.getElementById('protocolos').style.display = 'block';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billing Department - Clínica la Familia</title>
+  <!-- Font Awesome para iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      background-color: #f8fafc;
+      color: #1e293b;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 6rem 1rem 2rem 1rem;
+      background-color: #0d6efd;
+      color: white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    header h1 { font-size: 4rem; margin: 0; font-weight: 700; }
+    header h2 { font-size: 2rem; margin: 0.5rem 0 0 0; font-weight: 500; }
+
+    nav { margin: 2rem 0; flex: 0 0 auto; }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .menu-grid a, .dropbtn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem; /* espacio entre icono y texto */
+      padding: 1.5rem;
+      background-color: #2563eb;
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .menu-grid a:hover, .dropdown:hover .dropbtn {
+      background-color: #0d6efd;
+      transform: translateY(-4px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    /* Dropdown */
+    .dropdown { position: relative; display: inline-block; }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #a5d8ff;
+      min-width: 200px;
+      border-radius: 8px;
+      overflow: hidden;
+      z-index: 1000;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      flex-direction: column;
+    }
+
+    .dropdown-content a {
+      padding: 1rem;
+      color: #1e293b;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 500;
+      transition: background-color 0.2s;
+    }
+
+    .dropdown-content a:hover { background-color: #7ec4ff; }
+    .dropdown:hover .dropdown-content { display: flex; }
+
+    main { flex: 1 0 auto; padding: 3rem 1rem; max-width: 1000px; margin: 0 auto; }
+    main p { font-size: 1.2rem; color: #334155; }
+
+    @media (max-width: 768px) {
+      header h1 { font-size: 3rem; }
+      header h2 { font-size: 1.5rem; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .dropdown-content { position: relative; top: 0; left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Billing Department</h1>
+    <h2>Clínica la Familia</h2>
+  </header>
+
+  <nav>
+    <div class="menu-grid">
+      <a href="asignacion-providers.html"><i class="fas fa-user-md"></i> Asignación de providers</a>
+      <a href="indicaciones-especificas.html"><i class="fas fa-file-alt"></i> Indicaciones específicas</a>
+
+      <!-- Dropdown con icono -->
+      <div class="dropdown">
+        <a href="#" class="dropbtn"><i class="fas fa-book"></i> Información y guías ▼</a>
+        <div class="dropdown-content">
+          <a href="appeals.html"><i class="fas fa-gavel"></i> Appeals</a>
+          <a href="follow-up.html"><i class="fas fa-phone"></i> Follow up</a>
+          <a href="protocolos.html"><i class="fas fa-scroll"></i> Protocolos</a>
+        </div>
+      </div>
+
+      <a href="actualizaciones.html"><i class="fas fa-sync-alt"></i> Actualizaciones</a>
+      <a href="proyectos.html"><i class="fas fa-tasks"></i> Proyectos</a>
+      <a href="how-to-dos.html"><i class="fas fa-lightbulb"></i> HOW TO DOs</a>
+      <a href="ohmd.html"><i class="fas fa-comment-medical"></i> OhMD</a>
+      <a href="clinica-la-familia.html"><i class="fas fa-hospital"></i> Clínica La Familia</a>
+    </div>
+  </nav>
+
+  <main>
+    <p>Bienvenido al portal del Billing Department. Selecciona una sección del menú para comenzar.</p>
+  </main>
+
+</body>
+</html>
